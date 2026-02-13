@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Samiksha ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    font-family:'Poppins',sans-serif;
+    background: radial-gradient(ellipse at bottom, #0d1b2a 0%, #000 100%);
+    color:white;
+    overflow-x:hidden;
+}
+
+/* Stars */
+.stars{
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:transparent url('https://i.imgur.com/YKY28eT.png') repeat;
+    animation:moveStars 200s linear infinite;
+    z-index:-2;
+}
+@keyframes moveStars{
+    from{background-position:0 0;}
+    to{background-position:-10000px 5000px;}
+}
+
+/* Falling Rose Petals */
+.petal{
+    position:fixed;
+    top:-10px;
+    font-size:24px;
+    animation:fall linear infinite;
+    z-index:-1;
+}
+@keyframes fall{
+    to{
+        transform:translateY(110vh) rotate(360deg);
+    }
+}
+
+/* Sections */
+.section{
+    min-height:100vh;
+    padding:80px 20px;
+    text-align:center;
+}
+
+/* Name glow */
+.name{
+    font-family:'Dancing Script',cursive;
+    font-size:55px;
+    animation:glow 2s infinite alternate;
+}
+@keyframes glow{
+    from{text-shadow:0 0 10px #ff4d6d;}
+    to{text-shadow:0 0 30px #ffd700;}
+}
+
+/* Letter */
+.letter{
+    max-width:600px;
+    margin:40px auto;
+    padding:30px;
+    background:rgba(255,255,255,0.1);
+    border-radius:20px;
+    backdrop-filter:blur(10px);
+    font-size:18px;
+    line-height:1.6;
+    min-height:200px;
+}
+
+/* Buttons */
+button{
+    padding:12px 20px;
+    border:none;
+    border-radius:8px;
+    font-weight:bold;
+    cursor:pointer;
+    margin:10px;
+}
+.yes{background:#28a745;color:white;}
+.no{background:#dc3545;color:white;position:relative;}
+
+#yesPage{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:linear-gradient(to top,#ff758c,#ff7eb3);
+    text-align:center;
+    padding-top:30vh;
+}
+.bigLove{
+    font-size:60px;
+    animation:pulse 1.5s infinite;
+}
+@keyframes pulse{
+    0%,100%{transform:scale(1);}
+    50%{transform:scale(1.1);}
+}
+
+.countdown{
+    margin-top:20px;
+    font-size:20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<audio id="music" loop>
+<source src="chitthi.mp3" type="audio/mp3">
+</audio>
+
+<script>
+/* Falling petals */
+for(let i=0;i<40;i++){
+    let p=document.createElement("div");
+    p.className="petal";
+    p.style.left=Math.random()*100+"vw";
+    p.style.animationDuration=(5+Math.random()*5)+"s";
+    p.innerHTML="🌹";
+    document.body.appendChild(p);
+}
+</script>
+
+<!-- Password -->
+<div class="section" id="lock">
+    <h2>Enter Our Special Date ❤️</h2>
+    <input type="password" id="pass" placeholder="DDMMYY" style="padding:10px;border-radius:8px;">
+    <br><br>
+    <button onclick="unlock()">Unlock My Heart 💖</button>
+    <p id="error"></p>
+</div>
+
+<!-- Main -->
+<div class="section" id="main" style="display:none;">
+    <h1 class="name">Samiksha 💛</h1>
+    <p>You are my sunflower in every dark sky 🌻</p>
+
+    <div class="countdown" id="countdown"></div>
+
+    <div onclick="openLetter()" style="font-size:60px;cursor:pointer;">💍</div>
+
+    <div id="letter" class="letter"></div>
+
+    <div id="proposal" style="display:none;">
+        <h2>Will You Be My Valentine? 🌹</h2>
+        <button class="yes" onclick="showYes()">YES 💖</button>
+        <button class="no" onmouseover="moveNo(this)">No 😢</button>
+    </div>
+</div>
+
+<!-- YES PAGE -->
+<div id="yesPage">
+    <div class="bigLove">❤️ SHE SAID YES ❤️</div>
+    <h2>I Love You So Much Samiksha 🌻</h2>
+    <p>You just made me the happiest Bubu alive 💛</p>
+</div>
+
+<script>
+function unlock(){
+    let pass=document.getElementById("pass").value;
+    if(pass==="050725"){
+        document.getElementById("lock").style.display="none";
+        document.getElementById("main").style.display="block";
+    }else{
+        document.getElementById("error").innerText="Wrong date 🥺";
+    }
+}
+
+/* Countdown since anniversary */
+let anniversary=new Date("2025-07-05");
+let countdown=document.getElementById("countdown");
+setInterval(()=>{
+    let now=new Date();
+    let diff=now-anniversary;
+    let days=Math.floor(diff/(1000*60*60*24));
+    countdown.innerHTML="Together for "+days+" beautiful days ❤️";
+},1000);
+
+/* Typing effect */
+let message=`My Dearest Samiksha 🌻
+
+Having you in my life feels magical.
+I am endlessly grateful for your love, your smile, and your cute face that melts my heart every single day.
+
+Even when I tease you about not giving me enough time,
+it's only because I miss you more than words can explain.
+
+You are my happiness, my comfort, my safe place.
+I promise to stand beside you and make you the happiest girl in the whole world.
+
+I love you forever.
+
+– Your Bubu ❤️`;
+
+let i=0;
+function typeWriter(){
+    if(i<message.length){
+        document.getElementById("letter").innerHTML+=message.charAt(i);
+        i++;
+        setTimeout(typeWriter,40);
+    }else{
+        document.getElementById("proposal").style.display="block";
+    }
+}
+
+function openLetter(){
+    document.getElementById("music").play().catch(()=>{});
+    typeWriter();
+}
+
+function moveNo(btn){
+    btn.style.position="absolute";
+    btn.style.left=Math.random()*80+"%";
+    btn.style.top=Math.random()*80+"%";
+}
+
+function showYes(){
+    document.getElementById("yesPage").style.display="block";
+}
+</script>
+
+</body>
+</html>
